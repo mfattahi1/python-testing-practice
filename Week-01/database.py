@@ -2,13 +2,27 @@ import sqlite3
 from pathlib import Path
 DB_PATH = Path(__file__).resolve().parent / "applications.db"
 
+def init_db(db_path=DB_PATH):
+    connection = sqlite3.connect(db_path)
+    cursor = connection.cursor()
+    cursor.execute("""
+    CREATE TABLE IF NOT EXISTS applications(
+    id INTEGER PRIMARY KEY,
+    company TEXT,
+    role TEXT,
+    status TEXT
+    )
+    """)
+    
+
+    connection.commit()
+    connection.close()
 
 
 
 
-
-def add_application_db(company, role):
-    connection = sqlite3.connect(DB_PATH)
+def add_application_db(company, role, db_path=DB_PATH):
+    connection = sqlite3.connect(db_path)
     cursor = connection.cursor()
     cursor.execute(
         """
@@ -23,9 +37,8 @@ def add_application_db(company, role):
     connection.close()
 
 
-def get_applications_db():
-    # Connect to the database
-    connection = sqlite3.connect(DB_PATH)
+def get_applications_db(db_path=DB_PATH):
+    connection = sqlite3.connect(db_path)
     cursor = connection.cursor()
     cursor.execute("SELECT * FROM applications")
 

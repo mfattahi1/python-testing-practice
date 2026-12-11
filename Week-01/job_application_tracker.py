@@ -21,9 +21,6 @@ def filter_applications(applications, status):
             filtered_list.append(application)
     return filtered_list
 
-def save_applications(applications, filename):
-    with open(filename, "w") as file:
-            json.dump(applications, file, indent=4)
 
 def load_applications(filename):
     with open(filename, "r") as file:
@@ -54,8 +51,10 @@ def main():
         elif input_data == "3":
             applications_db = get_applications_db()
             for application in applications_db:
-                print(application)
+                id, company, role, status = application
+                print(f"ID: {id} | Company: {company} | Role: {role} | Status: {status}")
         else:
             print("Invalid option. Please choose 1,2,3, or 4.")
 if __name__ == "__main__":
     main()
+
